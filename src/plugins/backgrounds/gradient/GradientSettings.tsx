@@ -1,22 +1,22 @@
 import React, { FC } from "react";
 import { FormattedMessage } from "react-intl";
+import Toggle from "../../../views/shared/Toggle";
 
 import { Props, defaultData } from "./types";
 
 const GradientSettings: FC<Props> = ({ data = defaultData, setData }) => (
   <div className="GradientSettings">
-    <label>
-      <input
-        type="checkbox"
-        checked={data.isRandom}
-        onChange={(event) => setData({ ...data, isRandom: event.target.checked })}
-      />{" "}
-      <FormattedMessage
-        id="backgrounds.gradient.useRandomGradients"
-        defaultMessage="Use Random Gradients"
-        description="Use Random Gradients title"
-      />
-    </label>
+    <Toggle
+      checked={data.isRandom}
+      onChange={(checked) => setData({ ...data, isRandom: checked })}
+      label={
+        <FormattedMessage
+          id="backgrounds.gradient.useRandomGradients"
+          defaultMessage="Use Random Gradients"
+          description="Use Random Gradients title"
+        />
+      }
+    />
 
     {data.isRandom && data.currentGradientName && (
       <p

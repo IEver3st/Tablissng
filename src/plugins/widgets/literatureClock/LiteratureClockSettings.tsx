@@ -1,52 +1,50 @@
 import React, { FC } from "react";
 import { FormattedMessage } from "react-intl";
 import { Props, defaultData } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const LiteratureClockSettings: FC<Props> = ({
   data = defaultData,
   setData,
 }) => (
   <div className="LiteratureClockSettings">
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showBookAndAuthor}
-        onChange={() =>
-          setData({ ...data, showBookAndAuthor: !data.showBookAndAuthor })
-        }
-      />{" "}
-      <FormattedMessage
+    <Toggle
+      checked={data.showBookAndAuthor}
+      onChange={(checked) =>
+        setData({ ...data, showBookAndAuthor: checked })
+      }
+      label={
+        <FormattedMessage
           id="plugins.literatureClock.displayBookAndAuthor"
           defaultMessage="Display book and author"
           description="Display book and author title"
         />
-    </label>
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.centerText}
-        onChange={() => setData({ ...data, centerText: !data.centerText })}
-      />{" "}
-      <FormattedMessage
+    <Toggle
+      checked={data.centerText}
+      onChange={(checked) => setData({ ...data, centerText: checked })}
+      label={
+        <FormattedMessage
           id="plugins.literatureClock.alignTextAtCenter"
           defaultMessage="Align text at center"
           description="Align text at center title"
         />
-    </label>
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.sfw}
-        onChange={() => setData({ ...data, sfw: !data.sfw })}
-      />{" "}
-      <FormattedMessage
+    <Toggle
+      checked={data.sfw}
+      onChange={(checked) => setData({ ...data, sfw: checked })}
+      label={
+        <FormattedMessage
           id="plugins.literatureClock.safeForWork"
           defaultMessage="Safe for work only"
           description="Show only safe for work quotes"
         />
-    </label>
+      }
+    />
   </div>
 );
 

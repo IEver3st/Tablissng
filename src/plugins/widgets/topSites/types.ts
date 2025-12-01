@@ -10,6 +10,7 @@ export type Data = {
   linksNumbered: boolean;
   iconProvider: string;
   maxTextLength: number;
+  count?: number;
 };
 
 export type Cache = TopSitesList;

@@ -86,6 +86,14 @@ export const extension = async (
   name: string,
   area: "local" | "sync" | "managed",
 ): Promise<Stream.Stream<StorageError>> => {
+  // Ensure browser API is available
+  if (typeof browser === "undefined" || !browser?.storage) {
+    throw new StorageError(
+      `Extension[${area}]: ${name}: browser.storage is not available. ` +
+      `This may indicate the extension is not running in a proper browser extension context.`
+    );
+  }
+
   // Map errors to a standard format
   const mapError = (message: string, err: unknown) =>
     new StorageError(`Extension[${area}]: ${name}: ${message}`, {

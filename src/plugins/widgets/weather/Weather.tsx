@@ -64,7 +64,7 @@ const Weather: React.FC<Props> = ({
   if (!conditions) return <div className="Weather">-</div>;
 
   return (
-    <div className="Weather">
+    <div className={`Weather ${data.extendedDetails ? "Weather--extended" : ""}`}>
       <div
         className="summary"
         onClick={() => setData({ ...data, showDetails: !data.showDetails })}
@@ -96,6 +96,6 @@ const Weather: React.FC<Props> = ({
   );
 };
 
- 
+
 
 export default Weather;

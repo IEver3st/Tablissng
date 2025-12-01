@@ -25,22 +25,30 @@ const Persist: React.FC = () => {
   const [persisted, setPersisted] = React.useState<boolean | null>(true);
   const [loading, setLoading] = React.useState(false);
 
+  const [isHidden, setIsHidden] = React.useState(() => {
+    return localStorage.getItem("tabliss_persist_hidden") === "true";
+  });
+
   React.useEffect(() => {
     const check = async () => {
       try {
         if (!navigator.storage || !navigator.storage.persisted) {
           setErrorMessage(intl.formatMessage(messages.storageUnavailable));
           setPersisted(false);
+          localStorage.setItem("tabliss_persist_hidden", "true");
+          setIsHidden(true);
           return;
         }
         setPersisted(await navigator.storage.persisted());
       } catch (e) {
         setErrorMessage(e instanceof Error ? e.message : String(e));
         setPersisted(false);
+        localStorage.setItem("tabliss_persist_hidden", "true");
+        setIsHidden(true);
       }
     };
-    check();
-  }, []);
+    if (!isHidden) check();
+  }, [isHidden]);
 
 
   const handleClick = async () => {
@@ -49,6 +57,8 @@ const Persist: React.FC = () => {
     try {
       if (!navigator.storage || !navigator.storage.persist) {
         setErrorMessage(intl.formatMessage(messages.storageUnavailable));
+        localStorage.setItem("tabliss_persist_hidden", "true");
+        setIsHidden(true);
         return;
       }
       const granted = await navigator.storage.persist();
@@ -57,13 +67,19 @@ const Persist: React.FC = () => {
         setPersisted(true);
       } else {
         setErrorMessage(intl.formatMessage(messages.denied));
+        localStorage.setItem("tabliss_persist_hidden", "true");
+        setIsHidden(true);
       }
     } catch (e: unknown) {
       setErrorMessage(e instanceof Error ? e.message : String(e));
+      localStorage.setItem("tabliss_persist_hidden", "true");
+      setIsHidden(true);
     } finally {
       setLoading(false);
     }
   };
+
+  if (isHidden) return null;
 
   return (
     <div className="Widget" style={{ textAlign: "center" }}>
@@ -82,50 +98,50 @@ const Persist: React.FC = () => {
         />
       </p>
 
-          {persisted === true ? (
-            <p className="info">
+      {persisted === true ? (
+        <p className="info">
+          <FormattedMessage
+            id="settings.persist.persisted"
+            defaultMessage="Settings are persisted"
+            description="Message shown when settings are persisted"
+          />
+        </p>
+      ) : (
+        <>
+          <button
+            className="button button--primary"
+            onClick={handleClick}
+            disabled={loading}
+          >
+            {loading ? (
               <FormattedMessage
-                id="settings.persist.persisted"
-                defaultMessage="Settings are persisted"
-                description="Message shown when settings are persisted"
+                id="settings.persist.persisting"
+                defaultMessage="Persisting…"
+                description="Button text shown while requesting persistent storage"
               />
-            </p>
-          ) : (
-            <>
-              <button
-                className="button button--primary"
-                onClick={handleClick}
-                disabled={loading}
-              >
-                {loading ? (
-                  <FormattedMessage
-                    id="settings.persist.persisting"
-                    defaultMessage="Persisting…"
-                    description="Button text shown while requesting persistent storage"
-                  />
-                ) : (
-                  <FormattedMessage
-                    id="settings.persist.button"
-                    defaultMessage="Persist Settings"
-                    description="Persist Settings button"
-                  />
-                )}
-              </button>
+            ) : (
+              <FormattedMessage
+                id="settings.persist.button"
+                defaultMessage="Persist Settings"
+                description="Persist Settings button"
+              />
+            )}
+          </button>
 
-              {errorMessage ? (
-                <div>
-                  <p>
-                    <FormattedMessage
-                      id="settings.persist.error"
-                      defaultMessage="Could not persist settings at this time."
-                      description="Persist Settings error"
-                    />
-                  </p>
-                  <p className="info">{errorMessage}</p>
-                </div>
-              ) : null}
-            </>
-          )}
+          {errorMessage ? (
+            <div>
+              <p>
+                <FormattedMessage
+                  id="settings.persist.error"
+                  defaultMessage="Could not persist settings at this time."
+                  description="Persist Settings error"
+                />
+              </p>
+              <p className="info">{errorMessage}</p>
+            </div>
+          ) : null}
+        </>
+      )}
     </div>
   );
 };

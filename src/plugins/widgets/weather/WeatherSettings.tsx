@@ -3,6 +3,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import LocationInput from "./LocationInput";
 import { defaultData, Props } from "./types";
 import { pluginMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => {
   const intl = useIntl();
@@ -18,11 +19,11 @@ const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => {
         <>
           <label>
 
-          <FormattedMessage
-            id="plugins.weather.locationName"
-            defaultMessage="Location display name"
-            description="Location name title"
-          />
+            <FormattedMessage
+              id="plugins.weather.locationName"
+              defaultMessage="Location display name"
+              description="Location name title"
+            />
 
             <input
               type="text"
@@ -36,36 +37,27 @@ const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => {
 
           <hr />
 
-          <label>
-            <input
-              type="checkbox"
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "1rem" }}>
+            <Toggle
               checked={data.showDetails}
-              onChange={() =>
-                setData({ ...data, showDetails: !data.showDetails })
-              }
-            />{" "}
-            <FormattedMessage
-              id="plugins.weather.showDetails"
-              defaultMessage="Show extended details"
-              description="Show extended details title"
+              onChange={(checked) => setData({ ...data, showDetails: checked })}
+              label={<FormattedMessage id="plugins.weather.showDetails" defaultMessage="Show extended details" />}
             />
 
-          </label>
+            {data.showDetails && (
+              <Toggle
+                checked={!!data.extendedDetails}
+                onChange={(checked) => setData({ ...data, extendedDetails: checked })}
+                label={<FormattedMessage id="plugins.weather.extendedDetails" defaultMessage="Horizontal layout" />}
+              />
+            )}
 
-          <label>
-            <input
-              type="checkbox"
+            <Toggle
               checked={data.showCity}
-              onChange={() =>
-                setData({ ...data, showCity: !data.showCity })
-              }
-            />{" "}
-            <FormattedMessage
-              id="plugins.weather.showCity"
-              defaultMessage="Show city display name"
-              description="Show city display name title"
+              onChange={(checked) => setData({ ...data, showCity: checked })}
+              label={<FormattedMessage id="plugins.weather.showCity" defaultMessage="Show city display name" />}
             />
-          </label>
+          </div>
 
 
           <label>
@@ -75,10 +67,10 @@ const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => {
               onChange={() => setData({ ...data, units: "si" })}
             />{" "}
             <FormattedMessage
-            id="plugins.weather.metricUnits"
-            defaultMessage="Metric units"
-            description="Metric units title"
-          />
+              id="plugins.weather.metricUnits"
+              defaultMessage="Metric units"
+              description="Metric units title"
+            />
 
           </label>
 
@@ -89,10 +81,10 @@ const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => {
               onChange={() => setData({ ...data, units: "us" })}
             />{" "}
             <FormattedMessage
-            id="plugins.weather.imperialUnits"
-            defaultMessage="Imperial units"
-            description="Imperial units title"
-          />
+              id="plugins.weather.imperialUnits"
+              defaultMessage="Imperial units"
+              description="Imperial units title"
+            />
           </label>
 
           <p>
@@ -102,10 +94,10 @@ const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => {
               target="_blank"
             >
               <FormattedMessage
-            id="plugins.weather.dataBy"
-            defaultMessage="Weather data by Open-Meteo.com"
-            description="Weather data title"
-          />
+                id="plugins.weather.dataBy"
+                defaultMessage="Weather data by Open-Meteo.com"
+                description="Weather data title"
+              />
             </a>
           </p>
         </>

@@ -1,6 +1,7 @@
 import React, { FC, useEffect, useState } from "react";
 import { defaultData, Props, Data } from "./types";
 import { BookmarkTreeNode } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const BookmarksSettings: FC<Props> = ({ data = defaultData, setData }) => {
   const [tree, setTree] = useState<BookmarkTreeNode>();
@@ -75,14 +76,11 @@ const BookmarksSettings: FC<Props> = ({ data = defaultData, setData }) => {
       </label>
 
       {data.navigationStyle === 'expand-collapse' && (
-        <label>
-          <input
-            type="checkbox"
-            checked={data.rememberExpanded ?? true}
-            onChange={e => setData({ ...data, rememberExpanded: e.target.checked })}
-          />
-          Remember expanded folders
-        </label>
+        <Toggle
+          checked={data.rememberExpanded ?? true}
+          onChange={(checked) => setData({ ...data, rememberExpanded: checked })}
+          label="Remember expanded folders"
+        />
       )}
 
       <label>
@@ -109,16 +107,13 @@ const BookmarksSettings: FC<Props> = ({ data = defaultData, setData }) => {
         />
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.wrap}
-          onChange={(event) =>
-            setData({ ...data, wrap: !data.wrap })
-          }
-        />
-        Wrap long titles
-      </label>
+      <Toggle
+        checked={data.wrap}
+        onChange={(checked) =>
+          setData({ ...data, wrap: checked })
+        }
+        label="Wrap long titles"
+      />
 
       <hr />
 
@@ -139,16 +134,13 @@ const BookmarksSettings: FC<Props> = ({ data = defaultData, setData }) => {
         </select>
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.shortNames}
-          onChange={(event) =>
-            setData({ ...data, shortNames: event.target.checked })
-          }
-        />
-        Use short names
-      </label>
+      <Toggle
+        checked={data.shortNames}
+        onChange={(checked) =>
+          setData({ ...data, shortNames: checked })
+        }
+        label="Use short names"
+      />
 
       {data.shortNames && (
         <label>

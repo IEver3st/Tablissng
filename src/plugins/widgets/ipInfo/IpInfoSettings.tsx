@@ -1,75 +1,71 @@
 import React from "react";
 import { FormattedMessage } from "react-intl";
 import { defaultData, Props } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const IpInfoSettings: React.FC<Props> = ({ data = defaultData, setData }) => (
   <div className="IpInfoSettings">
-    <label>
-      <input
-        type="checkbox"
-        checked={data.displayCity}
-        onChange={() => setData({ ...data, displayCity: !data.displayCity })}
-      />
-      <FormattedMessage
+    <Toggle
+      checked={data.displayCity}
+      onChange={(checked) => setData({ ...data, displayCity: checked })}
+      label={
+        <FormattedMessage
           id="plugins.ipInfo.displayCity"
           defaultMessage="Display City"
           description="Display City title"
         />
-    </label>
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.displayCountry}
-        onChange={() =>
-          setData({ ...data, displayCountry: !data.displayCountry })
-        }
-      />
-      <FormattedMessage
+    <Toggle
+      checked={data.displayCountry}
+      onChange={(checked) =>
+        setData({ ...data, displayCountry: checked })
+      }
+      label={
+        <FormattedMessage
           id="plugins.ipInfo.displayCountry"
           defaultMessage="Display Country"
           description="Display Country title"
         />
-    </label>
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.hideIP}
-        onChange={() => setData({ ...data, hideIP: !data.hideIP })}
-      />{" "}
-      <FormattedMessage
-        id="plugins.ipInfo.hideIP"
-        defaultMessage="Hide IP"
-        description="Option to hide IP address"
-      />
-    </label>
+    <Toggle
+      checked={data.hideIP}
+      onChange={(checked) => setData({ ...data, hideIP: checked })}
+      label={
+        <FormattedMessage
+          id="plugins.ipInfo.hideIP"
+          defaultMessage="Hide IP"
+          description="Option to hide IP address"
+        />
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.maskIP}
-        onChange={() => setData({ ...data, maskIP: !data.maskIP })}
-      />{" "}
-      <FormattedMessage
-        id="plugins.ipInfo.maskIP"
-        defaultMessage="Mask IP"
-        description="Option to mask IP address"
-      />
-    </label>
+    <Toggle
+      checked={data.maskIP}
+      onChange={(checked) => setData({ ...data, maskIP: checked })}
+      label={
+        <FormattedMessage
+          id="plugins.ipInfo.maskIP"
+          defaultMessage="Mask IP"
+          description="Option to mask IP address"
+        />
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.clickToRefresh}
-        onChange={() => setData({ ...data, clickToRefresh: !data.clickToRefresh })}
-      />{" "}
-      <FormattedMessage
-        id="plugins.ipInfo.clickToRefresh"
-        defaultMessage="Enable Click to Refresh"
-        description="Option to enable click to refresh functionality"
-      />
-    </label>
+    <Toggle
+      checked={data.clickToRefresh}
+      onChange={(checked) => setData({ ...data, clickToRefresh: checked })}
+      label={
+        <FormattedMessage
+          id="plugins.ipInfo.clickToRefresh"
+          defaultMessage="Enable Click to Refresh"
+          description="Option to enable click to refresh functionality"
+        />
+      }
+    />
   </div>
 );
 

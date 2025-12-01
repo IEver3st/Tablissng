@@ -1,10 +1,8 @@
 import React, { FC } from "react";
 
-interface Props {
+interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
-  onClick: () => void;
   primary?: boolean;
-  title?: string;
 }
 
 const IconButton: FC<Props> = ({ children, primary, ...props }) => (

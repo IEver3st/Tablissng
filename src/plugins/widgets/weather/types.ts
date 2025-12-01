@@ -9,15 +9,16 @@ export type Coordinates = {
 export type Data = Coordinates & {
   name?: string;
   showDetails: boolean;
+  extendedDetails?: boolean;
   showCity: boolean;
   units: "auto" | "si" | "us"; // `auto` has been removed, but may still be present in settings
 };
 
 export type Cache =
   | {
-      timestamp: number;
-      conditions: Conditions[];
-    }
+    timestamp: number;
+    conditions: Conditions[];
+  }
   | undefined;
 
 export type Props = API<Data, Cache>;

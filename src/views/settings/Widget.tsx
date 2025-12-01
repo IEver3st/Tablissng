@@ -4,10 +4,12 @@ import { setWidgetDisplay } from "../../db/action";
 import { WidgetState } from "../../db/state";
 import { useToggle } from "../../hooks";
 import { getConfig } from "../../plugins";
-import { sectionMessages } from "../../locales/messages";
+import { pluginMessages, sectionMessages } from "../../locales/messages";
+import PositionInput from "./PositionInput";
 import { DownIcon, Icon, IconButton, RemoveIcon, UpIcon } from "../shared";
 import PluginContainer from "../shared/Plugin";
 import ToggleSection from "../shared/ToggleSection";
+import Toggle from "../shared/Toggle";
 import "./Widget.sass";
 import WidgetDisplay from "./WidgetDisplay";
 
@@ -37,6 +39,21 @@ const messages = defineMessages({
     id: "settings.actions.moveUp",
     defaultMessage: "Move widget up",
     description: "Button title for moving widget up",
+  },
+  editPosition: {
+    id: "settings.position.edit",
+    defaultMessage: "Edit Position",
+    description: "Button text for editing widget position"
+  },
+  resetPosition: {
+    id: "settings.position.reset",
+    defaultMessage: "Reset Position",
+    description: "Button text to reset widget position"
+  },
+  dragHelp: {
+    id: "settings.position.drag",
+    defaultMessage: "Drag the widget to adjust its position",
+    description: "Help text shown when editing widget position"
   }
 });
 
@@ -113,6 +130,48 @@ const Widget: React.FC<Props> = ({
 
       {isOpen && (
         <div>
+          <div style={{ marginBottom: "1.5rem" }}>
+            <PositionInput
+              value={plugin.display.position}
+              onChange={(position) => {
+                setDisplay({
+                  position,
+                  isEditingPosition: false,
+                });
+              }}
+            />
+            {plugin.display.position === "free" && (
+              <div style={{ marginTop: "1rem" }}>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    onClick={() => setDisplay({ isEditingPosition: !plugin.display.isEditingPosition })}
+                    className={`button button--primary ${plugin.display.isEditingPosition ? "active" : ""}`}
+                  >
+                    <FormattedMessage
+                      {...(plugin.display.isEditingPosition
+                        ? pluginMessages.freeMoveSave
+                        : messages.editPosition)}
+                    />
+                  </button>
+                  <button
+                    onClick={() => {
+                      setDisplay({ x: window.innerWidth / 2, y: window.innerHeight / 2, xPercent: 50, yPercent: 50 });
+                      window.location.reload();
+                    }}
+                    className="button button--secondary"
+                  >
+                    <FormattedMessage {...messages.resetPosition} />
+                  </button>
+                </div>
+                {plugin.display.isEditingPosition && (
+                  <p className="info" style={{ marginTop: "0.5rem" }}>
+                    <FormattedMessage {...messages.dragHelp} />
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+
           {settingsComponent && (
             <div className="settings">
               <PluginContainer id={plugin.id} component={settingsComponent} />
@@ -214,42 +273,40 @@ const Widget: React.FC<Props> = ({
                 </select>
               </label>
 
-              <label>
-                <input
-                  type="checkbox"
-                  checked={plugin.display.fontStyle === "italic"}
-                  onChange={(event) =>
-                    setDisplay({ fontStyle: event.target.checked ? "italic" : "normal" })
-                  }
-                />{" "}
-                <FormattedMessage
-                  id="settings.font.italic"
-                  defaultMessage="Italic"
-                  description="Italic font style option"
-                />
-              </label>
+              <Toggle
+                checked={plugin.display.fontStyle === "italic"}
+                onChange={(checked) =>
+                  setDisplay({ fontStyle: checked ? "italic" : "normal" })
+                }
+                label={
+                  <FormattedMessage
+                    id="settings.font.italic"
+                    defaultMessage="Italic"
+                    description="Italic font style option"
+                  />
+                }
+              />
+
+              <Toggle
+                checked={plugin.display.textDecoration === "underline"}
+                onChange={(checked) =>
+                  setDisplay({ textDecoration: checked ? "underline" : "none" })
+                }
+                label={
+                  <FormattedMessage
+                    id="settings.font.underline"
+                    defaultMessage="Underline"
+                    description="Underline text decoration option"
+                  />
+                }
+              />
 
               <label>
-                <input
-                  type="checkbox"
-                  checked={plugin.display.textDecoration === "underline"}
-                  onChange={(event) =>
-                    setDisplay({ textDecoration: event.target.checked ? "underline" : "none" })
-                  }
-                />{" "}
                 <FormattedMessage
-                  id="settings.font.underline"
-                  defaultMessage="Underline"
-                  description="Underline text decoration option"
-                />
-              </label>
-
-              <label>
-              <FormattedMessage
-          id="colour"
-          defaultMessage="Colour"
-          description="Colour title"
-        /> <br />
+                  id="colour"
+                  defaultMessage="Colour"
+                  description="Colour title"
+                /> <br />
                 <input
                   type="color"
                   value={plugin.display.colour ?? "#ffffff"}
@@ -259,19 +316,18 @@ const Widget: React.FC<Props> = ({
                 />
               </label>
 
-              <label>
-                <input
-                  type="checkbox"
-                  checked={plugin.display.textOutline}
-                  onChange={(event) =>
-                    setDisplay({ textOutline: event.target.checked })
-                  }
-                />{" "}
-                <FormattedMessage
-                  id="settings.textOutline"
-                  defaultMessage="Text outline"
-                />
-              </label>
+              <Toggle
+                checked={plugin.display.textOutline}
+                onChange={(checked) =>
+                  setDisplay({ textOutline: checked })
+                }
+                label={
+                  <FormattedMessage
+                    id="settings.textOutline"
+                    defaultMessage="Text outline"
+                  />
+                }
+              />
 
               {plugin.display.textOutline && (
                 <>

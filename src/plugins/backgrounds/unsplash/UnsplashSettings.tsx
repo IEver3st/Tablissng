@@ -5,6 +5,7 @@ import topics from "./topics.json";
 import { defaultData, Props } from "./types";
 import Select from "react-dropdown-select";
 import BaseSettings from "../base/BaseSettings";
+import Toggle from "../../../views/shared/Toggle";
 
 const messages = defineMessages({
   searchTermPlaceholder: {
@@ -172,18 +173,17 @@ const UnsplashSettings: React.FC<Props> = ({ data = defaultData, setData }) => {
             />
           </label>
 
-          <label>
-            <input
-              type="checkbox"
-              checked={data.featured}
-              onChange={(event) => setData({ ...data, featured: !data.featured })}
-            />{" "}
-            <FormattedMessage
-            id="backgrounds.unsplash.onlyFeaturedImages"
-            defaultMessage="Only featured images"
-            description="Only featured images title"
+          <Toggle
+            checked={data.featured}
+            onChange={(checked) => setData({ ...data, featured: checked })}
+            label={
+              <FormattedMessage
+                id="backgrounds.unsplash.onlyFeaturedImages"
+                defaultMessage="Only featured images"
+                description="Only featured images title"
+              />
+            }
           />
-          </label>
         </>
       )}
 

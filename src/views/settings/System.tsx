@@ -4,7 +4,8 @@ import { db } from "../../db/state";
 import { useKey } from "../../lib/db/react";
 import TimeZoneInput from "../shared/timeZone/TimeZoneInput";
 import { useSystemTheme } from "../../hooks";
-import { Icon, IconButton } from "../shared";
+import { Icon } from "../shared";
+import Toggle from "../shared/Toggle";
 
 const positions = [
   {
@@ -55,13 +56,7 @@ const System: React.FC = () => {
 
   return (
     <div>
-      <h2>
-        <FormattedMessage
-          id="settings"
-          defaultMessage="Settings"
-          description="Settings title"
-        />
-      </h2>
+
 
       <label
         style={{
@@ -289,108 +284,97 @@ const System: React.FC = () => {
         </select>
       </label>
 
-      <label
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gridGap: "0 0.5rem",
-          gridTemplateColumns: "1.7fr 1fr",
-          width: "100%",
-        }}
-      >
-        <FormattedMessage
-          id="settings.iconPosition"
-          defaultMessage="Settings Icon Position"
-          description="Settings icon position label"
-        />
-        <div className="PositionInput">
+      <div style={{ marginBottom: "1rem" }}>
+        <div style={{ marginBottom: "0.5rem", fontWeight: 500 }}>
+          <FormattedMessage
+            id="settings.iconPosition"
+            defaultMessage="Settings Icon Position"
+            description="Settings icon position label"
+          />
+        </div>
+        <div 
+          className="PositionInput" 
+          style={{ 
+            display: "flex", 
+            justifyContent: "center", 
+            padding: "1rem", 
+            borderRadius: "8px",
+            background: "rgba(0,0,0,0.05)"
+          }}
+        >
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 35px)",
-              gridTemplateRows: "repeat(2, 35px)",
+              position: "relative",
+              width: "120px",
+              height: "80px",
+              border: "2px solid rgba(0,0,0,0.2)",
+              borderRadius: "8px",
+              background: "rgba(255,255,255,0.5)"
             }}
           >
-            {positions.map((position) => (
-              <IconButton
-                key={position.value}
-                onClick={() => setSettingsIconPosition(position.value)}
-                primary={settingsIconPosition === position.value}
-              >
-                <Icon name={position.icon} />
-              </IconButton>
-            ))}
+            {positions.map((position) => {
+              const positionStyles: Record<string, React.CSSProperties> = {
+                topLeft: { top: "-6px", left: "-6px" },
+                topRight: { top: "-6px", right: "-6px" },
+                bottomLeft: { bottom: "-6px", left: "-6px" },
+                bottomRight: { bottom: "-6px", right: "-6px" }
+              };
+              const isSelected = settingsIconPosition === position.value;
+              return (
+                <button
+                  key={position.value}
+                  onClick={() => setSettingsIconPosition(position.value)}
+                  title={position.value.replace(/([A-Z])/g, ' $1').trim()}
+                  style={{
+                    position: "absolute",
+                    ...positionStyles[position.value],
+                    width: "24px",
+                    height: "24px",
+                    borderRadius: "50%",
+                    border: isSelected ? "none" : "2px solid rgba(0,0,0,0.2)",
+                    background: isSelected ? "#3498db" : "rgba(255,255,255,0.9)",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: 0,
+                    transition: "all 0.2s ease",
+                    boxShadow: isSelected ? "0 2px 4px rgba(0,0,0,0.2)" : "none"
+                  }}
+                >
+                  <Icon 
+                    name={position.icon} 
+                    style={{ 
+                      fontSize: "12px", 
+                      color: isSelected ? "white" : "rgba(0,0,0,0.5)" 
+                    }} 
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
-      </label>
+      </div>
 
-      <label
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gridGap: "0 0.5rem",
-          gridTemplateColumns: "1fr 1fr",
-          width: "100%",
-        }}
-      >
-        <span>
-          <FormattedMessage
-            id="settings.highlighting"
-            defaultMessage="Allow Highlighting"
-            description="Highlighting toggle label"
-          />
-        </span>
-        <input
-          type="checkbox"
+      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <Toggle
           checked={highlightingEnabled}
-          onChange={(e) => setHighlighting(e.target.checked)}
+          onChange={(checked) => setHighlighting(checked)}
+          label={<FormattedMessage id="settings.highlighting" defaultMessage="Allow Highlighting" />}
         />
-      </label>
-      <label
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gridGap: "0 0.5rem",
-          gridTemplateColumns: "1fr 1fr",
-          width: "100%",
-        }}
-      >
-        <span>
-          <FormattedMessage
-            id="settings.hideIcon"
-            defaultMessage="Hide Settings Icon"
-            description="Hide settings icon toggle label"
-          />
-        </span>
-        <input
-          type="checkbox"
-          checked={hideSettingsIcon}
-          onChange={(e) => setHideSettingsIcon(e.target.checked)}
-        />
-      </label>
 
-      <label
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gridGap: "0 0.5rem",
-          gridTemplateColumns: "1fr 1fr",
-          width: "100%",
-        }}
-      >
-        <span>
-        <FormattedMessage
-            id="settings.hideMenu"
-            defaultMessage="Auto-hide Settings Menu"
-            description="Automaticaly hide settings label"
-          />
-        </span>
-        <input
-          type="checkbox"
-          checked={autoHideSettings}
-          onChange={(e) => setAutoHideSettings(e.target.checked)}
+        <Toggle
+          checked={hideSettingsIcon}
+          onChange={(checked) => setHideSettingsIcon(checked)}
+          label={<FormattedMessage id="settings.hideIcon" defaultMessage="Hide Settings Icon" />}
         />
-      </label>
+
+        <Toggle
+          checked={autoHideSettings}
+          onChange={(checked) => setAutoHideSettings(checked)}
+          label={<FormattedMessage id="settings.hideMenu" defaultMessage="Auto-hide Settings Menu" />}
+        />
+      </div>
     </div>
   );
 };

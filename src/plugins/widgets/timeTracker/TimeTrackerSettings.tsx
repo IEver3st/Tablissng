@@ -4,6 +4,7 @@ import TimeZoneInput from "../../../views/shared/timeZone/TimeZoneInput";
 import { Props, defaultData } from "./types";
 import { messages } from "./messages";
 import { pluginMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const TimeTrackerSettings: FC<Props> = ({ data = defaultData, setData }) => {
   const intl = useIntl();
@@ -79,19 +80,18 @@ const TimeTrackerSettings: FC<Props> = ({ data = defaultData, setData }) => {
         />
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.showCompletedMessage}
-          onChange={(event) =>
-            setData({ ...data, showCompletedMessage: event.target.checked })
-          }
-        />
-        <FormattedMessage
-          id="plugins.timeTracker.showCompletionMessage"
-          defaultMessage="Show completion message"
-        />
-      </label>
+      <Toggle
+        checked={data.showCompletedMessage}
+        onChange={(checked) =>
+          setData({ ...data, showCompletedMessage: checked })
+        }
+        label={
+          <FormattedMessage
+            id="plugins.timeTracker.showCompletionMessage"
+            defaultMessage="Show completion message"
+          />
+        }
+      />
 
       {data.showCompletedMessage && (
         <label>
@@ -136,19 +136,18 @@ const TimeTrackerSettings: FC<Props> = ({ data = defaultData, setData }) => {
         </select>
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.italicizeTime}
-          onChange={(event) =>
-            setData({ ...data, italicizeTime: event.target.checked })
-          }
-        />
-        <FormattedMessage
-          id="plugins.timeTracker.italicizeTime"
-          defaultMessage="Italicize time"
-        />
-      </label>
+      <Toggle
+        checked={data.italicizeTime}
+        onChange={(checked) =>
+          setData({ ...data, italicizeTime: checked })
+        }
+        label={
+          <FormattedMessage
+            id="plugins.timeTracker.italicizeTime"
+            defaultMessage="Italicize time"
+          />
+        }
+      />
     </div>
   );
 };

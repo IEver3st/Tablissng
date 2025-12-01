@@ -8,8 +8,10 @@ import Logo from "../shared/Logo";
 import Background from "./Background";
 import Persist from "./Persist";
 import "./Settings.sass";
+import "./SelectFix.sass";
 import System from "./System";
 import Widgets from "./Widgets";
+import CollapsibleSection from "../shared/CollapsibleSection";
 import GitHubButton from "react-github-btn";
 import { db } from "../../db/state";
 import { useKey } from "../../lib/db/react";
@@ -37,7 +39,7 @@ const Settings: React.FC = () => {
         intl.formatMessage({
           id: "settings.reset.confirm",
           defaultMessage:
-            "Are you sure you want to delete all of your TablissNG settings? This cannot be undone.",
+            "Are you sure you want to delete all of your Tabliss Continued settings? This cannot be undone.",
           description: "Confirmation message when resetting settings",
         }),
       )
@@ -55,8 +57,8 @@ const Settings: React.FC = () => {
     document.body.appendChild(a);
     a.style.display = "none";
     a.href = url;
-    a.download = "tablissng.json";
-    a.download = "tablissng.json";
+    a.download = "Tabliss Continued.json";
+    a.download = "Tabliss Continued.json";
     a.click();
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
@@ -78,8 +80,7 @@ const Settings: React.FC = () => {
               importStore(state);
             } catch (error) {
               alert(
-                `Invalid import file: ${
-                  error instanceof Error ? error.message : "Unknown error"
+                `Invalid import file: ${error instanceof Error ? error.message : "Unknown error"
                 }`,
               );
             }
@@ -156,46 +157,40 @@ const Settings: React.FC = () => {
             }}
           >
             <Icon icon="feather:tag" style={{ fontSize: "0.9em" }} />
-            TablissNG v{VERSION} {DEV ? "DEV " : ""}
+            Tabliss Continued v{VERSION} {DEV ? "DEV " : ""}
           </span>
         </div>
         <Background />
         <Widgets />
-        <System />
-        <p style={{ marginBottom: "2rem" }}>
-          <a onClick={handleImport}>
-            <FormattedMessage
-              id="settings.import"
-              defaultMessage="Import"
-              description="Import title"
-            />
-          </a>
-          ,{" "}
-          <a onClick={handleExport}>
-            <FormattedMessage
-              id="settings.export"
-              defaultMessage="export"
-              description="Export title"
-            />
-          </a>{" "}
-          <FormattedMessage
-            id="settings.or"
-            defaultMessage="or"
-            description="your settings title"
-          />{" "}
-          <a onClick={handleReset}>
-            <FormattedMessage
-              id="settings.reset"
-              defaultMessage="reset"
-              description="Reset title"
-            />
-          </a>{" "}
-          <FormattedMessage
-            id="settings.description"
-            defaultMessage="your settings"
-            description="your settings title"
-          />
-        </p>
+        <CollapsibleSection
+          title={<FormattedMessage id="settings.system" defaultMessage="General Settings" />}
+          defaultOpen={false}
+        >
+          <System />
+        </CollapsibleSection>
+
+        <CollapsibleSection
+          title={<FormattedMessage id="settings.data" defaultMessage="Data Management" />}
+          defaultOpen={false}
+        >
+          <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
+            <button className="button" onClick={handleImport} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+              <Icon icon="feather:upload" />
+              <FormattedMessage id="settings.import" defaultMessage="Import" />
+            </button>
+            <button className="button" onClick={handleExport} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+              <Icon icon="feather:download" />
+              <FormattedMessage id="settings.export" defaultMessage="Export" />
+            </button>
+            <button className="button" onClick={handleReset} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", color: "#ff4d4d", borderColor: "#ff4d4d" }}>
+              <Icon icon="feather:trash-2" />
+              <FormattedMessage id="settings.reset" defaultMessage="Reset" />
+            </button>
+          </div>
+          <p style={{ marginTop: "1rem", fontSize: "0.9rem", opacity: 0.7, textAlign: "center" }}>
+            <FormattedMessage id="settings.description" defaultMessage="Manage your settings data" />
+          </p>
+        </CollapsibleSection>
         {/* Only relevant for the web build where IndexedDB may be evicted. Hide for extension builds to avoid confusing prompts in Firefox/Chromium. */}
         {BUILD_TARGET === "web" && <Persist />}
 
@@ -203,8 +198,8 @@ const Settings: React.FC = () => {
           <h4>
             <FormattedMessage
               id="support"
-              defaultMessage="Support TablissNG"
-              description="Support TablissNG button text"
+              defaultMessage="Support Tabliss Continued"
+              description="Support Tabliss Continued button text"
             />
           </h4>
 
@@ -221,12 +216,12 @@ const Settings: React.FC = () => {
               >
                 <div style={{ width: "100%" }}>
                   <GitHubButton
-                    href="https://github.com/BookCatKid/tablissNG"
+                    href="https://github.com/BookCatKid/TablissNG"
                     data-icon="octicon-repo"
                     data-size="large"
                     data-show-count="false"
                     data-color-scheme={isDark ? "dark" : "light"}
-                    aria-label="Open repository BookCatKid/tablissNG on GitHub"
+                    aria-label="Open repository BookCatKid/Tabliss Continued on GitHub"
                   >
                     <span
                       style={{
@@ -256,12 +251,12 @@ const Settings: React.FC = () => {
                 >
                   <div style={{ flex: 1 }}>
                     <GitHubButton
-                      href="https://github.com/BookCatKid/tablissNG/subscription"
+                      href="https://github.com/BookCatKid/TablissNG/subscription"
                       data-icon="octicon-eye"
                       data-size="large"
                       data-show-count="true"
                       data-color-scheme={isDark ? "dark" : "light"}
-                      aria-label="Watch BookCatKid/tablissNG on GitHub"
+                      aria-label="Watch BookCatKid/Tabliss Continued on GitHub"
                     >
                       <FormattedMessage
                         id="settings.github.watch"
@@ -273,12 +268,12 @@ const Settings: React.FC = () => {
 
                   <div style={{ flex: 1 }}>
                     <GitHubButton
-                      href="https://github.com/BookCatKid/tablissNG"
+                      href="https://github.com/BookCatKid/TablissNG"
                       data-icon="octicon-star"
                       data-size="large"
                       data-show-count="true"
                       data-color-scheme={isDark ? "dark" : "light"}
-                      aria-label="Star BookCatKid/tablissNG on GitHub"
+                      aria-label="Star BookCatKid/Tabliss Continued on GitHub"
                     >
                       <FormattedMessage
                         id="settings.github.star"

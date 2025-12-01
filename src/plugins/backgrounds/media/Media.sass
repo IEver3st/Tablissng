@@ -1,6 +1,140 @@
-.Image
-    background-position: 50% 50%
-    background-size: cover
+.Media-container
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    overflow: hidden
 
-    &.default
-        background-color: #212121
+    .Image
+        position: absolute
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        background-position: 50% 50%
+        background-size: cover
+
+    .video
+        position: absolute
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        object-fit: cover
+
+    // Previous media (fading out)
+    .prev-media
+        z-index: 1
+
+    // Current media (fading in)
+    .current-media
+        z-index: 2
+
+    // Fade transition
+    &.transition-fade
+        .prev-media
+            opacity: 1
+            animation: fadeOut 0.6s ease-in-out forwards
+
+        .current-media.entering
+            opacity: 0
+            animation: fadeIn 0.6s ease-in-out forwards
+
+    // Blur transition
+    &.transition-blur
+        .prev-media
+            filter: blur(0)
+            opacity: 1
+            animation: blurOut 0.6s ease-in-out forwards
+
+        .current-media.entering
+            filter: blur(20px)
+            opacity: 0
+            animation: blurIn 0.6s ease-in-out forwards
+
+    // Slide transition
+    &.transition-slide
+        .prev-media
+            transform: translateX(0)
+            animation: slideOut 0.6s ease-in-out forwards
+
+        .current-media.entering
+            transform: translateX(100%)
+            animation: slideIn 0.6s ease-in-out forwards
+
+    // Zoom transition
+    &.transition-zoom
+        .prev-media
+            transform: scale(1)
+            opacity: 1
+            animation: zoomOut 0.6s ease-in-out forwards
+
+        .current-media.entering
+            transform: scale(1.2)
+            opacity: 0
+            animation: zoomIn 0.6s ease-in-out forwards
+
+    // No transition
+    &.transition-none
+        .prev-media
+            opacity: 0
+
+        .current-media.entering
+            opacity: 1
+
+@keyframes fadeIn
+    from
+        opacity: 0
+    to
+        opacity: 1
+
+@keyframes fadeOut
+    from
+        opacity: 1
+    to
+        opacity: 0
+
+@keyframes blurIn
+    from
+        filter: blur(20px)
+        opacity: 0
+    to
+        filter: blur(0)
+        opacity: 1
+
+@keyframes blurOut
+    from
+        filter: blur(0)
+        opacity: 1
+    to
+        filter: blur(20px)
+        opacity: 0
+
+@keyframes slideIn
+    from
+        transform: translateX(100%)
+    to
+        transform: translateX(0)
+
+@keyframes slideOut
+    from
+        transform: translateX(0)
+    to
+        transform: translateX(-100%)
+
+@keyframes zoomIn
+    from
+        transform: scale(1.2)
+        opacity: 0
+    to
+        transform: scale(1)
+        opacity: 1
+
+@keyframes zoomOut
+    from
+        transform: scale(1)
+        opacity: 1
+    to
+        transform: scale(0.8)
+        opacity: 0

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FormattedMessage, useIntl, defineMessages } from "react-intl";
 import { useObjectUrls } from "../../../hooks";
 import { IconButton, RemoveIcon } from "../../../views/shared";
+import Toggle from "../../../views/shared/Toggle";
 import "./MediaSettings.sass";
 import { defaultCache, Props } from "./types";
 
@@ -13,7 +14,7 @@ const messages = defineMessages({
   }
 });
 
-const ImageSettings: React.FC<Props> = ({ cache = defaultCache, setCache }) => {
+const ImageSettings: React.FC<Props> = ({ data = {}, setData, cache = defaultCache, setCache }) => {
   const intl = useIntl();
   const urls = useObjectUrls(cache);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -31,16 +32,69 @@ const ImageSettings: React.FC<Props> = ({ cache = defaultCache, setCache }) => {
 
   return (
     <div className="MediaSettings">
-      <label>
-        <input
-          accept=".mp4, .webm, .ogg, image/*"
-          multiple={true}
-          onChange={(event) =>
-            event.target.files && addMedia(event.target.files)
-          }
-          type="file"
+      <div className="upload-buttons">
+        <label className="button">
+          <span>Upload Files</span>
+          <input
+            accept=".mp4, .webm, .ogg, image/*"
+            multiple={true}
+            onChange={(event) =>
+              event.target.files && addMedia(event.target.files)
+            }
+            type="file"
+            style={{ display: "none" }}
+          />
+        </label>
+        <label className="button">
+          <span>Upload Folder</span>
+          <input
+            accept=".mp4, .webm, .ogg, image/*"
+            multiple={true}
+            // @ts-ignore - webkitdirectory is a non-standard attribute
+            webkitdirectory=""
+            onChange={(event) =>
+              event.target.files && addMedia(event.target.files)
+            }
+            type="file"
+            style={{ display: "none" }}
+          />
+        </label>
+      </div>
+
+      <div style={{ marginBottom: "1rem" }}>
+        <Toggle
+          checked={!!data.slideshow}
+          onChange={(checked) => setData({ ...data, slideshow: checked })}
+          label="Enable Slideshow"
         />
-      </label>
+      </div>
+
+      {data.slideshow && (
+        <div className="slideshow-options">
+          <label>
+            <span>Slideshow Interval (seconds)</span>
+            <input
+              type="number"
+              min="1"
+              value={data.slideshowInterval || 60}
+              onChange={(e) => setData({ ...data, slideshowInterval: parseInt(e.target.value) })}
+            />
+          </label>
+          <label>
+            <span>Transition Effect</span>
+            <select
+              value={data.transition || "fade"}
+              onChange={(e) => setData({ ...data, transition: e.target.value })}
+            >
+              <option value="none">None</option>
+              <option value="fade">Fade</option>
+              <option value="blur">Blur</option>
+              <option value="slide">Slide</option>
+              <option value="zoom">Zoom</option>
+            </select>
+          </label>
+        </div>
+      )}
 
       <p className="info media-count">
         <FormattedMessage

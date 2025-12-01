@@ -4,6 +4,7 @@ import { MINUTES, HOURS } from "../../../utils";
 import categories from "./categories";
 import { Props, defaultData, JokeAPICategory } from "./types";
 import { pluginMessages, timingMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 function updateSelectedCategories(
   existingCategories: JokeAPICategory[],
@@ -102,25 +103,25 @@ const JokeSettings: React.FC<Props> = ({ data = defaultData, setData }) => {
         />
         {categories.map((category) => {
           return (
-            <label key={category.key}>
-              <input
-                type="checkbox"
-                checked={data.categories.includes(category.key)}
-                onChange={(event) => {
-                  const categories = updateSelectedCategories(
-                    data.categories,
-                    category.key,
-                    event.target.checked,
-                  );
+            <Toggle
+              key={category.key}
+              checked={data.categories.includes(category.key)}
+              onChange={(checked) => {
+                const categories = updateSelectedCategories(
+                  data.categories,
+                  category.key,
+                  checked,
+                );
 
-                  setData({ ...data, categories });
-                }}
-              />{" "}
-              <FormattedMessage
-                id={category.name}
-                defaultMessage={category.key.charAt(0).toUpperCase() + category.key.slice(1)}
-              />
-            </label>
+                setData({ ...data, categories });
+              }}
+              label={
+                <FormattedMessage
+                  id={category.name}
+                  defaultMessage={category.key.charAt(0).toUpperCase() + category.key.slice(1)}
+                />
+              }
+            />
           );
         })}
       </label>

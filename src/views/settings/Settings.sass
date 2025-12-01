@@ -7,6 +7,12 @@ $dark-border: #444
 $dark-text: #ffffff
 $dark-secondary-text: #dddddd
 
+// Light mode variables
+$light-input-bg: #ccc
+$light-border: #ccc
+$primary-color: #3498db
+$light-text: #5a636a
+
 // Scrollbar colors
 $scrollbar-track-light: #F2F2F2
 $scrollbar-thumb-light: #BDBDBD
@@ -258,3 +264,67 @@ $scrollbar-thumb-hover-dark: #555555
 
         &:hover
             background-color: color.adjust(#3498db, $lightness: -20%) !important
+
+// Toggle Switch Styles
+label.toggle-switch
+    display: flex !important
+    flex-direction: row !important
+    align-items: center !important
+    cursor: pointer
+    user-select: none
+    gap: 12px
+    margin: 0.5rem 0 !important
+    
+    input
+        display: none !important
+        width: 0 !important
+        height: 0 !important
+        opacity: 0 !important
+        position: absolute !important
+
+    .slider
+        display: block
+        box-sizing: border-box
+        width: 44px
+        height: 24px
+        min-width: 44px
+        min-height: 24px
+        background-color: $light-input-bg
+        border-radius: 24px
+        border: 1px solid $light-border
+        position: relative
+        transition: background-color 0.3s, border-color 0.3s
+        flex-shrink: 0
+
+        &::before
+            content: ""
+            display: block
+            position: absolute
+            width: 18px
+            height: 18px
+            top: 2px
+            left: 2px
+            background-color: white
+            border-radius: 50%
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2)
+            transition: transform 0.3s
+
+    input:checked + .slider
+        background-color: $primary-color
+        border-color: $primary-color
+
+        &::before
+            transform: translateX(20px)
+
+    .toggle-label
+        font-weight: 500
+        color: $light-text
+        white-space: nowrap
+
+.dark label.toggle-switch
+    .slider
+        background-color: $dark-input-bg
+        border-color: $dark-border
+
+    .toggle-label
+        color: $dark-text

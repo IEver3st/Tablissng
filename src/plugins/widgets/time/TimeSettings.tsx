@@ -3,6 +3,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { Props, defaultData } from "./types";
 import TimeZoneInput from "../../../views/shared/timeZone/TimeZoneInput";
 import { pluginMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const TimeSettings: FC<Props> = ({ data = defaultData, setData }) => {
   const intl = useIntl();
@@ -29,18 +30,17 @@ const TimeSettings: FC<Props> = ({ data = defaultData, setData }) => {
       />
     </label>
 
-    <label>
-      <input
-        type="checkbox"
-        checked={!data.hideTime}
-        onChange={() => setData({ ...data, hideTime: !data.hideTime })}
-      />{" "}
-      <FormattedMessage
+    <Toggle
+      checked={!data.hideTime}
+      onChange={(checked) => setData({ ...data, hideTime: !checked })}
+      label={
+        <FormattedMessage
           id="plugins.time.displayTime"
           defaultMessage="Display time"
           description="Display time title"
         />
-    </label>
+      }
+    />
 
     {!data.hideTime && (
     <>
@@ -58,18 +58,17 @@ const TimeSettings: FC<Props> = ({ data = defaultData, setData }) => {
       </label>
 
       {data.mode === "analogue" && (
-        <label>
-          <input
-            type="checkbox"
-            checked={data.colorCircles}
-            onChange={() => setData({ ...data, colorCircles: !data.colorCircles })}
-          />{" "}
-          <FormattedMessage
-            id="plugins.time.colorCircles"
-            defaultMessage="Color circles"
-            description="Color circles title"
-          />
-        </label>
+        <Toggle
+          checked={data.colorCircles}
+          onChange={(checked) => setData({ ...data, colorCircles: checked })}
+          label={
+            <FormattedMessage
+              id="plugins.time.colorCircles"
+              defaultMessage="Color circles"
+              description="Color circles title"
+            />
+          }
+        />
       )}
 
       <label>
@@ -98,63 +97,59 @@ const TimeSettings: FC<Props> = ({ data = defaultData, setData }) => {
         />
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.showSeconds}
-          onChange={() => setData({ ...data, showSeconds: !data.showSeconds })}
-        />{" "}
-        <FormattedMessage
-          id="plugins.time.displaySeconds"
-          defaultMessage="Display seconds"
-          description="Display seconds title"
-        />
-      </label>
+      <Toggle
+        checked={data.showSeconds}
+        onChange={(checked) => setData({ ...data, showSeconds: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.time.displaySeconds"
+            defaultMessage="Display seconds"
+            description="Display seconds title"
+          />
+        }
+      />
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.showMinutes}
-          onChange={() => setData({ ...data, showMinutes: !data.showMinutes })}
-        />{" "}
-        <FormattedMessage
-          id="plugins.time.displayMinutes"
-          defaultMessage="Display minutes"
-          description="Display minutes title"
-        />
-      </label>
+      <Toggle
+        checked={data.showMinutes}
+        onChange={(checked) => setData({ ...data, showMinutes: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.time.displayMinutes"
+            defaultMessage="Display minutes"
+            description="Display minutes title"
+          />
+        }
+      />
 
       {data.mode === "digital" && data.hour12 && (
-        <label>
-          <input
-            type="checkbox"
-            checked={data.showDayPeriod}
-            onChange={() =>
-              setData({ ...data, showDayPeriod: !data.showDayPeriod })
-            }
-          />{" "}
-          <FormattedMessage
-            id="plugins.time.displayDayPeriod"
-            defaultMessage="Display day period"
-            description="Display day period title"
-          />
-        </label>
+        <Toggle
+          checked={data.showDayPeriod}
+          onChange={(checked) =>
+            setData({ ...data, showDayPeriod: checked })
+          }
+          label={
+            <FormattedMessage
+              id="plugins.time.displayDayPeriod"
+              defaultMessage="Display day period"
+              description="Display day period title"
+            />
+          }
+        />
       )}
     </>
     )}
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showDate}
-        onChange={() => setData({ ...data, showDate: !data.showDate })}
-      />{" "}
-      <FormattedMessage
+    <Toggle
+      checked={data.showDate}
+      onChange={(checked) => setData({ ...data, showDate: checked })}
+      label={
+        <FormattedMessage
           id="plugins.time.displayDate"
           defaultMessage="Display date"
           description="Display date title"
         />
-    </label>
+      }
+    />
   </div>
   );
 };

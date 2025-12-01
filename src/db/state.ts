@@ -132,13 +132,28 @@ export const db = DB.init<State>(initData);
 // Cache storage
 export const cache = DB.init<Record<string, unknown | undefined>>();
 
-// Persist data
-export const dbStorage =
-  BUILD_TARGET === "web"
-    ? Storage.indexeddb(db, "tabliss/config")
-    : Storage.extension(db, "tabliss/config", "sync");
+// Persist data - lazily initialized to avoid accessing browser before it's available
+let _dbStorage: Promise<import("../lib/db/stream").Stream<Error>> | null = null;
+let _cacheStorage: Promise<import("../lib/db/stream").Stream<Error>> | null = null;
 
-export const cacheStorage =
-  BUILD_TARGET === "firefox"
-    ? Storage.extension(cache, "tabliss/cache", "local")
-    : Storage.indexeddb(cache, "tabliss/cache");
+export const dbStorage = new Promise<import("../lib/db/stream").Stream<Error>>((resolve, reject) => {
+  // Delay initialization until next tick to ensure polyfills are loaded
+  setTimeout(() => {
+    const storage =
+      BUILD_TARGET === "web"
+        ? Storage.indexeddb(db, "tabliss/config")
+        : Storage.extension(db, "tabliss/config", "sync");
+    storage.then(resolve).catch(reject);
+  }, 0);
+});
+
+export const cacheStorage = new Promise<import("../lib/db/stream").Stream<Error>>((resolve, reject) => {
+  // Delay initialization until next tick to ensure polyfills are loaded
+  setTimeout(() => {
+    const storage =
+      BUILD_TARGET === "firefox"
+        ? Storage.extension(cache, "tabliss/cache", "local")
+        : Storage.indexeddb(cache, "tabliss/cache");
+    storage.then(resolve).catch(reject);
+  }, 0);
+});

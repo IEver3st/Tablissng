@@ -3,6 +3,7 @@ import { FormattedMessage, defineMessages, useIntl } from "react-intl";
 import { Props, defaultData } from "./types";
 import TimeZoneInput from "../../../views/shared/timeZone/TimeZoneInput";
 import { pluginMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const BinaryTimeSettings: FC<Props> = ({ data = defaultData, setData }) => {
   const intl = useIntl();
@@ -29,44 +30,41 @@ const BinaryTimeSettings: FC<Props> = ({ data = defaultData, setData }) => {
         />
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.showSeconds}
-          onChange={() => setData({ ...data, showSeconds: !data.showSeconds })}
-        />{" "}
-        <FormattedMessage
-          id="plugins.binaryTime.showSeconds"
-          defaultMessage="Display seconds"
-          description="Label for show seconds checkbox"
-        />
-      </label>
+      <Toggle
+        checked={data.showSeconds}
+        onChange={(checked) => setData({ ...data, showSeconds: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.binaryTime.showSeconds"
+            defaultMessage="Display seconds"
+            description="Label for show seconds checkbox"
+          />
+        }
+      />
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.showMinutes}
-          onChange={() => setData({ ...data, showMinutes: !data.showMinutes })}
-        />{" "}
-        <FormattedMessage
-          id="plugins.binaryTime.showMinutes"
-          defaultMessage="Display minutes"
-          description="Label for show minutes checkbox"
-        />
-      </label>
+      <Toggle
+        checked={data.showMinutes}
+        onChange={(checked) => setData({ ...data, showMinutes: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.binaryTime.showMinutes"
+            defaultMessage="Display minutes"
+            description="Label for show minutes checkbox"
+          />
+        }
+      />
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.showHours}
-          onChange={() => setData({ ...data, showHours: !data.showHours })}
-        />{" "}
-        <FormattedMessage
-          id="plugins.binaryTime.showHours"
-          defaultMessage="Display hours"
-          description="Label for show hours checkbox"
-        />
-      </label>
+      <Toggle
+        checked={data.showHours}
+        onChange={(checked) => setData({ ...data, showHours: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.binaryTime.showHours"
+            defaultMessage="Display hours"
+            description="Label for show hours checkbox"
+          />
+        }
+      />
 
       <label>
         <FormattedMessage

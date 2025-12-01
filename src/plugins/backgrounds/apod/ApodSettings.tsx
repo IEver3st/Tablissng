@@ -5,6 +5,7 @@ import { DebounceInput } from "../../shared";
 import { ApodDate, defaultData, Props } from "./types";
 import { format } from "date-fns";
 import { backgroundMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const maxDate = format(new Date(), "yyyy-MM-dd");
 
@@ -42,14 +43,11 @@ const ApodSettings: React.FC<Props> = ({ data = defaultData, setData }) => (
       </label>
     )}
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showTitle}
-        onChange={(event) => setData({ ...data, showTitle: !data.showTitle })}
-      />{" "}
-      <FormattedMessage {...backgroundMessages.showTitle} />
-    </label>
+    <Toggle
+      checked={data.showTitle}
+      onChange={(checked) => setData({ ...data, showTitle: checked })}
+      label={<FormattedMessage {...backgroundMessages.showTitle} />}
+    />
   </div>
 );
 

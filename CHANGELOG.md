@@ -112,7 +112,7 @@ I also attempt to follow the [Conventional Commits](https://www.conventionalcomm
 
 ### Changed
 
-- chore: project renaming from Tabliss Maintained to TablissNG. [946daa6](https://github.com/BookCatKid/TablissNG/commit/946daa6b59537f8b2780737f3a661be0bd188716)
+- chore: project renaming from Tabliss Maintained to Tabliss Continued. [946daa6](https://github.com/BookCatKid/TablissNG/commit/946daa6b59537f8b2780737f3a661be0bd188716)
 
 ### Fixed
 

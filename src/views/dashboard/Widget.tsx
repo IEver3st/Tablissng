@@ -99,10 +99,74 @@ const Widget: React.FC<WidgetProps> = ({
     });
   };
 
+  const [contextMenu, setContextMenu] = React.useState<{ x: number; y: number; visible: boolean } | null>(null);
+  const [snapLines, setSnapLines] = React.useState<{ x?: number; y?: number } | null>(null);
+
+  React.useEffect(() => {
+    const handleClick = () => setContextMenu(null);
+    window.addEventListener("click", handleClick);
+    return () => window.removeEventListener("click", handleClick);
+  }, []);
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    if (!isEditingPosition) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setContextMenu({ x: e.clientX, y: e.clientY, visible: true });
+  };
+
+  const alignWidget = (alignment: "center" | "left" | "right" | "top" | "bottom" | "middle") => {
+    if (!width || !height) return;
+    let newX = offset.x;
+    let newY = offset.y;
+
+    if (alignment === "center") newX = (window.innerWidth - width) / 2;
+    if (alignment === "left") newX = 0;
+    if (alignment === "right") newX = window.innerWidth - width;
+    if (alignment === "middle") newY = (window.innerHeight - height) / 2;
+    if (alignment === "top") newY = 0;
+    if (alignment === "bottom") newY = window.innerHeight - height;
+
+    const availableWidth = window.innerWidth - width;
+    const availableHeight = window.innerHeight - height;
+    const newXPercent = availableWidth > 0 ? (newX / availableWidth) * 100 : 0;
+    const newYPercent = availableHeight > 0 ? (newY / availableHeight) * 100 : 0;
+
+    setOffset({ x: newX, y: newY });
+    setWidgetDisplay(id, {
+      position: "free",
+      x: newX,
+      y: newY,
+      xPercent: newXPercent,
+      yPercent: newYPercent,
+      isEditingPosition: true
+    });
+    setContextMenu(null);
+  };
+
   const handleDrag = React.useCallback((e: MouseEvent) => {
     if (!isDragging) return;
-    const newX = e.clientX - dragStart.x;
-    const newY = e.clientY - dragStart.y;
+    let newX = e.clientX - dragStart.x;
+    let newY = e.clientY - dragStart.y;
+
+    // Snap logic
+    const snapThreshold = 20;
+    const centerX = (window.innerWidth - (width || 0)) / 2;
+    const centerY = (window.innerHeight - (height || 0)) / 2;
+
+    let snappedX = false;
+    let snappedY = false;
+
+    if (Math.abs(newX - centerX) < snapThreshold) {
+      newX = centerX;
+      snappedX = true;
+    }
+    if (Math.abs(newY - centerY) < snapThreshold) {
+      newY = centerY;
+      snappedY = true;
+    }
+
+    setSnapLines({ x: snappedX ? window.innerWidth / 2 : undefined, y: snappedY ? window.innerHeight / 2 : undefined });
 
     // Constrain to viewport bounds
     const constrainedX = Math.max(0, Math.min(newX, window.innerWidth - (width || 0)));
@@ -125,7 +189,10 @@ const Widget: React.FC<WidgetProps> = ({
   }, [isDragging, dragStart, id, width, height]);
 
   React.useEffect(() => {
-    if (!isDragging) return;
+    if (!isDragging) {
+      setSnapLines(null);
+      return;
+    }
 
     document.addEventListener('mousemove', handleDrag);
     const stopDragging = () => setIsDragging(false);
@@ -208,6 +275,7 @@ const Widget: React.FC<WidgetProps> = ({
         className={classNames}
         style={styles}
         onMouseDown={handleDragStart}
+        onContextMenu={handleContextMenu}
       >
         {textOutline && outlineStyle === "basic" ? (
           <div style={{
@@ -246,6 +314,34 @@ const Widget: React.FC<WidgetProps> = ({
   return (
     <>
       {renderContent()}
+      {snapLines?.x && <div style={{ position: 'fixed', left: snapLines.x, top: 0, bottom: 0, width: 1, background: '#00bcd4', zIndex: 9999 }} />}
+      {snapLines?.y && <div style={{ position: 'fixed', top: snapLines.y, left: 0, right: 0, height: 1, background: '#00bcd4', zIndex: 9999 }} />}
+
+      {contextMenu?.visible && (
+        <div style={{
+          position: 'fixed',
+          left: contextMenu.x,
+          top: contextMenu.y,
+          background: '#2d2d2d',
+          border: '1px solid rgba(255,255,255,0.1)',
+          borderRadius: '8px',
+          padding: '8px',
+          zIndex: 10000,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '4px'
+        }}>
+          <button className="button button--secondary" onClick={() => alignWidget("center")}>Align Center (Horiz)</button>
+          <button className="button button--secondary" onClick={() => alignWidget("middle")}>Align Center (Vert)</button>
+          <div style={{ height: 1, background: 'rgba(255,255,255,0.1)', margin: '4px 0' }} />
+          <button className="button button--secondary" onClick={() => alignWidget("left")}>Align Left</button>
+          <button className="button button--secondary" onClick={() => alignWidget("right")}>Align Right</button>
+          <button className="button button--secondary" onClick={() => alignWidget("top")}>Align Top</button>
+          <button className="button button--secondary" onClick={() => alignWidget("bottom")}>Align Bottom</button>
+        </div>
+      )}
+
       {isEditingPosition && <FloatingSaveButton onClick={handleSave} />}
     </>
   );

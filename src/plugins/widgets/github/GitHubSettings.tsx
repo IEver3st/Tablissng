@@ -2,6 +2,7 @@ import React from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { DebounceInput } from "../../shared";
 import { defaultData, Props } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const GitHubSettings: React.FC<Props> = ({ data = defaultData, setData }) => {
   const intl = useIntl();
@@ -20,50 +21,47 @@ const GitHubSettings: React.FC<Props> = ({ data = defaultData, setData }) => {
       />
     </label>
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showColorLegend}
-        onChange={(event) =>
-          setData({ ...data, showColorLegend: !data.showColorLegend })
-        }
-      />{" "}
-      <FormattedMessage
-        id="plugins.github.showColorLegend"
-        defaultMessage="Show color legend"
-        description="Option to show color legend"
-      />
-    </label>
+    <Toggle
+      checked={data.showColorLegend}
+      onChange={(checked) =>
+        setData({ ...data, showColorLegend: checked })
+      }
+      label={
+        <FormattedMessage
+          id="plugins.github.showColorLegend"
+          defaultMessage="Show color legend"
+          description="Option to show color legend"
+        />
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showMonthLabels}
-        onChange={(event) =>
-          setData({ ...data, showMonthLabels: !data.showMonthLabels })
-        }
-      />{" "}
-      <FormattedMessage
-        id="plugins.github.showMonthLabels"
-        defaultMessage="Show month labels"
-        description="Option to show month labels"
-      />
-    </label>
+    <Toggle
+      checked={data.showMonthLabels}
+      onChange={(checked) =>
+        setData({ ...data, showMonthLabels: checked })
+      }
+      label={
+        <FormattedMessage
+          id="plugins.github.showMonthLabels"
+          defaultMessage="Show month labels"
+          description="Option to show month labels"
+        />
+      }
+    />
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showTotalCount}
-        onChange={(event) =>
-          setData({ ...data, showTotalCount: !data.showTotalCount })
-        }
-      />{" "}
-      <FormattedMessage
-        id="plugins.github.showTotalCount"
-        defaultMessage="Show total count"
-        description="Option to show total count"
-      />
-    </label>
+    <Toggle
+      checked={data.showTotalCount}
+      onChange={(checked) =>
+        setData({ ...data, showTotalCount: checked })
+      }
+      label={
+        <FormattedMessage
+          id="plugins.github.showTotalCount"
+          defaultMessage="Show total count"
+          description="Option to show total count"
+        />
+      }
+    />
 
     <label>
       <FormattedMessage

@@ -2,6 +2,7 @@ import React, { FC } from "react";
 import { FormattedMessage } from "react-intl";
 import { Props, defaultData } from "./types";
 import { DebounceInput } from "../../shared";
+import Toggle from "../../../views/shared/Toggle";
 
 const GiphySettings: FC<Props> = ({ data = defaultData, setData }) => (
   <div className="GiphySettings">
@@ -24,18 +25,17 @@ const GiphySettings: FC<Props> = ({ data = defaultData, setData }) => (
           description="Tag info"
         /></p>
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.nsfw}
-        onChange={() => setData({ ...data, nsfw: !data.nsfw })}
-      />{" "}
-      <FormattedMessage
+    <Toggle
+      checked={data.nsfw}
+      onChange={(checked) => setData({ ...data, nsfw: checked })}
+      label={
+        <FormattedMessage
           id="backgrounds.giphy.safeSearch"
           defaultMessage="Include NSFW content"
           description="Include NSFW content checkbox label"
         />
-    </label>
+      }
+    />
   </div>
 );
 

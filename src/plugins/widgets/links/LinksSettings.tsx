@@ -5,6 +5,7 @@ import Input from "./Input";
 import { addLink, removeLink, reorderLink, updateLink } from "./actions";
 import { reducer } from "./reducer";
 import { Link, Props, defaultData, defaultCache, Data } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const LinksSettings: FC<Props> = ({ data = defaultData, setData, cache = defaultCache, setCache }) => {
   const saveLinks = (links: Link[]) => setData({ ...data, links });
@@ -90,49 +91,45 @@ const LinksSettings: FC<Props> = ({ data = defaultData, setData, cache = default
         </select>
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.visible}
-          onChange={() => setData({ ...data, visible: !data.visible })}
-        />
-        <FormattedMessage
-          id="plugins.links.areAlwaysVisible"
-          defaultMessage="Links are always visible"
-          description="Links are always visible title"
-        />
+      <Toggle
+        checked={data.visible}
+        onChange={(checked) => setData({ ...data, visible: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.links.areAlwaysVisible"
+            defaultMessage="Links are always visible"
+            description="Links are always visible title"
+          />
+        }
+      />
 
-      </label>
+      <Toggle
+        checked={data.linkOpenStyle}
+        onChange={(checked) =>
+          setData({ ...data, linkOpenStyle: checked })
+        }
+        label={
+          <FormattedMessage
+            id="plugins.links.openInANewTab"
+            defaultMessage="Links open in a new tab"
+            description="Links open in a new tab title"
+          />
+        }
+      />
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.linkOpenStyle}
-          onChange={() =>
-            setData({ ...data, linkOpenStyle: !data.linkOpenStyle })
-          }
-        />
-        <FormattedMessage
-          id="plugins.links.openInANewTab"
-          defaultMessage="Links open in a new tab"
-          description="Links open in a new tab title"
-        />
-      </label>
-
-      <label>
-        <input
-          type="checkbox"
-          checked={data.linksNumbered}
-          onChange={() =>
-            setData({ ...data, linksNumbered: !data.linksNumbered })
-          }
-        />
-        <FormattedMessage
-          id="plugins.links.areNumbered"
-          defaultMessage="Links are numbered"
-          description="Links are numbered title"
-        />
-      </label>
+      <Toggle
+        checked={data.linksNumbered}
+        onChange={(checked) =>
+          setData({ ...data, linksNumbered: checked })
+        }
+        label={
+          <FormattedMessage
+            id="plugins.links.areNumbered"
+            defaultMessage="Links are numbered"
+            description="Links are numbered title"
+          />
+        }
+      />
       <hr />
 
       {sortedLinks.map((link, index) => {

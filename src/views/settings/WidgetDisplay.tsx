@@ -1,71 +1,19 @@
 import React from "react";
 import { FormattedMessage, defineMessages } from "react-intl";
 import { WidgetDisplay as WidgetDisplayType } from "../../db/state";
-import PositionInput from "./PositionInput";
 import "./WidgetDisplay.css";
-import { pluginMessages } from "../../locales/messages";
 
 type Props = {
   display: WidgetDisplayType;
   onChange: (display: Partial<WidgetDisplayType>) => void;
 };
 
-const messages = defineMessages({
-  editPosition: {
-    id: "settings.position.edit",
-    defaultMessage: "Edit Position",
-    description: "Button text for editing widget position"
-  }
-});
+
 
 const WidgetDisplay: React.FC<Props> = ({ display, onChange }) => {
   return (
     <div className="WidgetDisplay">
-      <PositionInput
-        value={display.position}
-        onChange={(position) => {
-          onChange({
-            position,
-            isEditingPosition: false,
-          });
-        }}
-      />
 
-      {display.position === "free" && (
-        <div>
-          <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-            <button
-              onClick={() => onChange({ isEditingPosition: !display.isEditingPosition })}
-              className={`button button--primary ${display.isEditingPosition ? "active" : ""}`}
-            >
-              <FormattedMessage
-                {...(display.isEditingPosition
-                  ? pluginMessages.freeMoveSave
-                  : messages.editPosition)}
-              />
-            </button>
-            <button
-              onClick={() => {onChange({ x: window.innerWidth / 2, y: window.innerHeight / 2, xPercent: 50, yPercent: 50 }); window.location.reload();}}
-              className="button button--primary"
-            >
-              <FormattedMessage
-                id="settings.position.reset"
-                defaultMessage="Reset Position"
-                description="Button text to reset widget position"
-              />
-            </button>
-          </div>
-          {display.isEditingPosition && (
-            <p className="info">
-              <FormattedMessage
-                id="settings.position.drag"
-                defaultMessage="Drag the widget to adjust its position"
-                description="Help text shown when editing widget position"
-              />
-            </p>
-          )}
-        </div>
-      )}
 
       <label>
         <FormattedMessage

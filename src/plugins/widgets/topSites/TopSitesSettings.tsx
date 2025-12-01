@@ -1,5 +1,6 @@
 import React, { FC } from "react";
 import { Props, defaultData } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const TopSitesSettings: FC<Props> = ({ data = defaultData, setData }) => {
     if (!setData) return null;
@@ -18,27 +19,21 @@ const TopSitesSettings: FC<Props> = ({ data = defaultData, setData }) => {
                 />
             </label>
 
-            <label>
-                <input
-                    type="checkbox"
-                    checked={data.linkOpenStyle}
-                    onChange={() =>
-                        setData({ ...data, linkOpenStyle: !data.linkOpenStyle })
-                    }
-                />
-                Links open in a new tab
-            </label>
+            <Toggle
+                checked={data.linkOpenStyle}
+                onChange={(checked) =>
+                    setData({ ...data, linkOpenStyle: checked })
+                }
+                label="Links open in a new tab"
+            />
 
-            <label>
-                <input
-                    type="checkbox"
-                    checked={data.linksNumbered}
-                    onChange={() =>
-                        setData({ ...data, linksNumbered: !data.linksNumbered })
-                    }
-                />
-                Links are numbered
-            </label>
+            <Toggle
+                checked={data.linksNumbered}
+                onChange={(checked) =>
+                    setData({ ...data, linksNumbered: checked })
+                }
+                label="Links are numbered"
+            />
 
             <hr />
 

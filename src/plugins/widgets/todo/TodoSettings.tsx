@@ -1,6 +1,7 @@
 import React, { FC } from "react";
 import { FormattedMessage } from "react-intl";
 import { Props, defaultData } from "./types";
+import Toggle from "../../../views/shared/Toggle";
 
 const TodoSettings: FC<Props> = ({ data = defaultData, setData }) => (
   <div className="SearchSettings">
@@ -35,21 +36,19 @@ const TodoSettings: FC<Props> = ({ data = defaultData, setData }) => (
       />
     </label>
 
-    <label>
-      <input
-        type="checkbox"
-        maxLength={1}
-        onChange={(event) =>
-          setData({ ...data, dailyRoutine: event.target.checked })
-        }
-        checked={data.dailyRoutine}
-      />
-      <FormattedMessage
+    <Toggle
+      checked={data.dailyRoutine}
+      onChange={(checked) =>
+        setData({ ...data, dailyRoutine: checked })
+      }
+      label={
+        <FormattedMessage
           id="plugins.tasks.dailyRoutine"
           defaultMessage="Daily routine"
           description="Daily routine title"
         />
-    </label>
+      }
+    />
   </div>
 );
 

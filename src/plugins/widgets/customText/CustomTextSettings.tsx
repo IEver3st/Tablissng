@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 import { FormattedMessage } from "react-intl";
 import { Props, defaultData } from "./types";
 import { timingMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const CustomTextSettings: FC<Props> = ({ data = defaultData, setData }) => {
   const handleTimeoutChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -121,20 +122,19 @@ const CustomTextSettings: FC<Props> = ({ data = defaultData, setData }) => {
         />
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={data.atNewline}
-          onChange={(event) => {
-            setData({ ...data, separator: "", atNewline: event.target.checked });
-          }}
-        />{" "}
-        <FormattedMessage
-          id="plugins.customText.separateAtNewline"
-          defaultMessage="Separate at newline"
-          description="Label for newline separation checkbox"
-        />
-      </label>
+      <Toggle
+        checked={data.atNewline}
+        onChange={(checked) => {
+          setData({ ...data, separator: "", atNewline: checked });
+        }}
+        label={
+          <FormattedMessage
+            id="plugins.customText.separateAtNewline"
+            defaultMessage="Separate at newline"
+            description="Label for newline separation checkbox"
+          />
+        }
+      />
     </div>
   );
 };

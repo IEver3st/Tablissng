@@ -1,4 +1,4 @@
-# TablissNG
+# Tabliss Continued
 
 > A beautiful, customisable New Tab page for Firefox and Chrome.
 
@@ -10,16 +10,16 @@
 <img src="screenshots/screenshot_8.png" width="24%"/>
 
 <div align="center">
-    <a href="https://chromewebstore.google.com/detail/tablissng/dlaogejjiafeobgofajdlkkhjlignalk">
+    <a href="https://chromewebstore.google.com/detail/Tabliss Continued/dlaogejjiafeobgofajdlkkhjlignalk">
         <img src="https://img.shields.io/chrome-web-store/users/dlaogejjiafeobgofajdlkkhjlignalk?logo=googlechrome&logoColor=ffffff&color=0779ba"></a>
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/tablissng/">
-        <img src="https://img.shields.io/amo/users/tablissng?logo=firefoxbrowser&logoColor=ffffff"></a>
+    <a href="https://addons.mozilla.org/en-US/firefox/addon/Tabliss Continued/">
+        <img src="https://img.shields.io/amo/users/Tabliss Continued?logo=firefoxbrowser&logoColor=ffffff"></a>
     <a href="https://github.com/BookCatKid/TablissNG/stargazers">
-        <img src="https://img.shields.io/github/stars/BookCatKid/TablissNG?style=flat"></a>
+        <img src="https://img.shields.io/github/stars/BookCatKid/Tabliss Continued?style=flat"></a>
     <a href="https://github.com/BookCatKid/TablissNG/commits/main/">
-        <img src="https://img.shields.io/github/last-commit/BookCatKid/TablissNG?color=0779ba"></a>
+        <img src="https://img.shields.io/github/last-commit/BookCatKid/Tabliss Continued?color=0779ba"></a>
     <a href="https://github.com/BookCatKid/TablissNG/releases/latest">
-        <img src="https://img.shields.io/github/v/release/BookCatKid/TablissNG.svg?logo=github"></a>
+        <img src="https://img.shields.io/github/v/release/BookCatKid/Tabliss Continued.svg?logo=github"></a>
     <a href="https://www.gnu.org/licenses/gpl-3.0">
         <img src="https://img.shields.io/badge/License-GNU%20GPL%20v3-blue"></a>
 </div>
@@ -44,11 +44,11 @@ If you were a contributor to the original repo or have ideas for improvements, f
 
 ## Installation
 
-<a href="https://addons.mozilla.org/en-US/firefox/addon/tablissng/"><img src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="70"></a>
+<a href="https://addons.mozilla.org/en-US/firefox/addon/Tabliss Continued/"><img src="https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg" height="70"></a>
 <a href="https://chromewebstore.google.com/detail/tabliss-a-beautiful-new-t/dlaogejjiafeobgofajdlkkhjlignalk"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/HRs9MPufa1J1h5glNhut.png" alt="Get the Extension on Chrome" height="70" style="border: 1px solid transparent; border-radius:6px;"></a>
-<a href="https://microsoftedge.microsoft.com/addons/detail/tablissng/mkaphhbkcccpgkfaifhhdfckagnkcmhm"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Get_it_from_Microsoft_Badge.svg/320px-Get_it_from_Microsoft_Badge.svg.png" alt="Get the Extension on Edge" height="70" style="border: 1px solid transparent; border-radius:4px;"></a>
+<a href="https://microsoftedge.microsoft.com/addons/detail/Tabliss Continued/mkaphhbkcccpgkfaifhhdfckagnkcmhm"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Get_it_from_Microsoft_Badge.svg/320px-Get_it_from_Microsoft_Badge.svg.png" alt="Get the Extension on Edge" height="70" style="border: 1px solid transparent; border-radius:4px;"></a>
 
-The extension is available in the [Firefox Add-ons Store](https://addons.mozilla.org/en-US/firefox/addon/tablissng/), in the [Chrome Web Store](https://chromewebstore.google.com/detail/tabliss-a-beautiful-new-t/dlaogejjiafeobgofajdlkkhjlignalk), and in the [Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/tabliss-a-beautiful-new/mkaphhbkcccpgkfaifhhdfckagnkcmhm) (edge addon might be outdated, contact me if you are actually using it.). If you want to use safari, see [INSTALL.md](INSTALL.md).
+The extension is available in the [Firefox Add-ons Store](https://addons.mozilla.org/en-US/firefox/addon/Tabliss Continued/), in the [Chrome Web Store](https://chromewebstore.google.com/detail/tabliss-a-beautiful-new-t/dlaogejjiafeobgofajdlkkhjlignalk), and in the [Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/tabliss-a-beautiful-new/mkaphhbkcccpgkfaifhhdfckagnkcmhm) (edge addon might be outdated, contact me if you are actually using it.). If you want to use safari, see [INSTALL.md](INSTALL.md).
 If you want to install the extension manually, or want nightly builds, see [INSTALL.md](INSTALL.md).
 
 ## Running Locally
@@ -59,7 +59,7 @@ First, clone the repo:
 
 ```sh
 git clone https://github.com/BookCatKid/TablissNG.git
-cd TablissNG
+cd Tabliss Continued
 ```
 
 Then install the dependencies:
@@ -117,7 +117,7 @@ Special thanks to **joelshepherd** for originally creating and maintaining this 
 Also, huge appreciation to everyone who contributed, especially those whose pull requests I merged!
 
 <a href="https://github.com/BookCatKid/TablissNG/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=BookCatKid/TablissNG&max=30" />
+  <img src="https://contrib.rocks/image?repo=BookCatKid/Tabliss Continued&max=30" />
 </a>
 
 ## Contributing

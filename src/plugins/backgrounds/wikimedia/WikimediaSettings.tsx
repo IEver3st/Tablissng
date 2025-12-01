@@ -4,6 +4,7 @@ import "./WikimediaSettings.sass";
 import { DebounceInput } from "../../shared";
 import { WikimediaDate, defaultData, Props } from "./types";
 import { backgroundMessages } from "../../../locales/messages";
+import Toggle from "../../../views/shared/Toggle";
 
 const WikimediaSettings: React.FC<Props> = ({ data = defaultData, setData }) => (
   <div className="ApodSettings">
@@ -38,14 +39,11 @@ const WikimediaSettings: React.FC<Props> = ({ data = defaultData, setData }) => 
       </label>
     )}
 
-    <label>
-      <input
-        type="checkbox"
-        checked={data.showTitle}
-        onChange={(event) => setData({ ...data, showTitle: !data.showTitle })}
-      />{" "}
-      <FormattedMessage {...backgroundMessages.showTitle} />
-    </label>
+    <Toggle
+      checked={data.showTitle}
+      onChange={(checked) => setData({ ...data, showTitle: checked })}
+      label={<FormattedMessage {...backgroundMessages.showTitle} />}
+    />
   </div>
 );
 

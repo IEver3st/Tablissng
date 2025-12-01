@@ -3,6 +3,7 @@ import { FormattedMessage } from "react-intl";
 import { API } from "../../types";
 import { Data, defaultData } from "./data";
 import { Icon, IconButton } from "../../../views/shared";
+import Toggle from "../../../views/shared/Toggle";
 import "./Notes.sass";
 
 const alignments = [
@@ -23,17 +24,16 @@ const alignments = [
 const NotesSettings: React.FC<API<Data>> = ({ data = defaultData, setData }) => {
   return (
     <div className="NotesSettings">
-      <label>
-        <input
-          type="checkbox"
-          checked={data.markdownEnabled}
-          onChange={(e) => setData({ ...data, markdownEnabled: e.target.checked })}
-        />{" "}
-        <FormattedMessage
-          id="plugins.notes.enableMarkdown"
-          defaultMessage="Enable Markdown formatting"
-        />
-      </label>
+      <Toggle
+        checked={data.markdownEnabled}
+        onChange={(checked) => setData({ ...data, markdownEnabled: checked })}
+        label={
+          <FormattedMessage
+            id="plugins.notes.enableMarkdown"
+            defaultMessage="Enable Markdown formatting"
+          />
+        }
+      />
 
       <div>
         <label><FormattedMessage

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug in TablissNG
+about: Report a bug in Tabliss Continued
 title: "[BUG] "
 labels: ''
 assignees: ''
@@ -28,5 +28,5 @@ assignees: ''
 
 ## Environment
 - Browser: <!-- e.g. Firefox 123, Chrome 123 -->
-- TablissNG Version: <!-- e.g. 1.3.1 -->
+- Tabliss Continued Version: <!-- e.g. 1.3.1 -->
 - OS: <!-- e.g. Windows 11, macOS 14 -->

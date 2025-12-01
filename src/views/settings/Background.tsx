@@ -7,6 +7,7 @@ import { backgroundConfigs, getConfig } from "../../plugins";
 import { sectionMessages } from "../../locales/messages";
 import Plugin from "../shared/Plugin";
 import ToggleSection from "../shared/ToggleSection";
+import Toggle from "../shared/Toggle";
 
 const messages = defineMessages({
   lighten: {
@@ -192,39 +193,37 @@ const Background: React.FC = () => {
                   </datalist>
                 </label>
 
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={data.display.scale ?? true}
-                    onChange={(e) => {
-                      setBackgroundDisplay({
-                        scale: e.target.checked,
-                      });
-                    }}
-                  />{" "}
-                  <FormattedMessage
-                    id="backgrounds.display.scale"
-                    defaultMessage="Scale background to fit"
-                    description="Label for scale background checkbox"
-                  />
-                </label>
+                <Toggle
+                  checked={data.display.scale ?? true}
+                  onChange={(checked) => {
+                    setBackgroundDisplay({
+                      scale: checked,
+                    });
+                  }}
+                  label={
+                    <FormattedMessage
+                      id="backgrounds.display.scale"
+                      defaultMessage="Scale background to fit"
+                      description="Label for scale background checkbox"
+                    />
+                  }
+                />
 
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={data.display.nightDim}
-                    onChange={(e) => {
-                      setBackgroundDisplay({
-                        nightDim: e.target.checked,
-                      });
-                    }}
-                  />{" "}
-                  <FormattedMessage
-                    id="backgrounds.display.nightDim"
-                    defaultMessage="Automatically dim at night"
-                    description="Label for night dim checkbox"
-                  />
-                </label>
+                <Toggle
+                  checked={data.display.nightDim}
+                  onChange={(checked) => {
+                    setBackgroundDisplay({
+                      nightDim: checked,
+                    });
+                  }}
+                  label={
+                    <FormattedMessage
+                      id="backgrounds.display.nightDim"
+                      defaultMessage="Automatically dim at night"
+                      description="Label for night dim checkbox"
+                    />
+                  }
+                />
 
                 {data.display.nightDim && (
                   <>

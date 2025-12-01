@@ -3,9 +3,11 @@
 import binarytime from "./binaryTime";
 import bitcoin from "./bitcoin";
 import bookmarks from "./bookmarks";
+import braveTopSites from "./braveTopSites";
 import countdown from "./countdown";
 import css from "./css";
 import customText from "./customText";
+import dock from "./dock";
 import github from "./github";
 import greeting from "./greeting";
 import html from "./html";
@@ -30,9 +32,11 @@ export const widgetConfigs = [
   // nba,
   binarytime,
   bitcoin,
+  braveTopSites,
   countdown,
   css,
   customText,
+  dock,
   github,
   greeting,
   html,

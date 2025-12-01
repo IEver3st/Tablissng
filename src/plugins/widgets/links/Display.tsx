@@ -99,6 +99,12 @@ const Display: FC<Props> = ({
       url.startsWith('view-source:')) {      // View page source (view-source:https://example.com)
       e.preventDefault();
 
+      // browser.tabs API is only available in extension builds
+      if (BUILD_TARGET === 'web') {
+        alert('This type of URL cannot be opened in the web version. Please copy and paste it into your address bar manually.');
+        return;
+      }
+
       if (BUILD_TARGET === 'firefox') {
         alert('Sorry, Firefox restricts access to this type of URL. This is completely out of my control. Please copy and paste the URL into your address bar manually.');
         return;

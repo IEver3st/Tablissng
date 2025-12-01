@@ -1,50 +1,19 @@
 import React from "react";
 import { FormattedMessage } from "react-intl";
 import { WidgetPosition } from "../../db/state";
-import { Icon, IconButton } from "../shared";
+import { Icon } from "../shared";
 import "./PositionInput.css";
 
 const positions = [
-  {
-    value: "topLeft",
-    icon: "arrow-up-left",
-  },
-  {
-    value: "topCentre",
-    icon: "arrow-up",
-  },
-  {
-    value: "topRight",
-    icon: "arrow-up-right",
-  },
-  {
-    value: "middleLeft",
-    icon: "arrow-left",
-  },
-  {
-    value: "middleCentre",
-    icon: "crosshair",
-  },
-  {
-    value: "middleRight",
-    icon: "arrow-right",
-  },
-  {
-    value: "bottomLeft",
-    icon: "arrow-down-left",
-  },
-  {
-    value: "bottomCentre",
-    icon: "arrow-down",
-  },
-  {
-    value: "bottomRight",
-    icon: "arrow-down-right",
-  },
-  {
-    value: "free",
-    icon: "move",
-  },
+  { value: "topLeft", icon: "arrow-up-left" },
+  { value: "topCentre", icon: "arrow-up" },
+  { value: "topRight", icon: "arrow-up-right" },
+  { value: "middleLeft", icon: "arrow-left" },
+  { value: "middleCentre", icon: "crosshair" },
+  { value: "middleRight", icon: "arrow-right" },
+  { value: "bottomLeft", icon: "arrow-down-left" },
+  { value: "bottomCentre", icon: "arrow-down" },
+  { value: "bottomRight", icon: "arrow-down-right" },
 ] as const;
 
 type Props = {
@@ -62,20 +31,30 @@ const PositionInput: React.FC<Props> = ({ value, onChange }) => (
       />
     </label>
 
-    <div className="grid">
-      {positions.map((position) => (
-        <div key={position.value} className="position-button-container">
-          <IconButton
+    <div className="position-container">
+      <div className="position-rectangle">
+        {positions.map((position) => (
+          <button
+            key={position.value}
+            className={`position-button position-${position.value} ${value === position.value ? "active" : ""}`}
             onClick={() => onChange(position.value)}
-            primary={value === position.value}
+            title={position.value.replace(/([A-Z])/g, ' $1').trim()}
           >
             <Icon name={position.icon} />
-          </IconButton>
-          {position.value === "free" && (
-            <span className="beta-badge">BETA</span>
-          )}
-        </div>
-      ))}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div className="free-position-container">
+      <button
+        className={`free-position-button ${value === "free" ? "active" : ""}`}
+        onClick={() => onChange("free")}
+      >
+        <Icon name="move" />
+        <span>Free Position</span>
+        <span className="beta-badge">BETA</span>
+      </button>
     </div>
   </div>
 );

@@ -1,6 +1,10 @@
 import { API } from "../../types";
 
-export type Data = {};
+export type Data = {
+    slideshow?: boolean;
+    slideshowInterval?: number;
+    transition?: string;
+};
 
 export type Cache = File[];
 

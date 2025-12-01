@@ -8,6 +8,7 @@ import {
   DownIcon,
   UpIcon,
 } from "../../../views/shared";
+import Toggle from "../../../views/shared/Toggle";
 import { Link, IconCacheItem, Cache } from "./types";
 import { Icon } from "@iconify/react";
 import { addIconData } from "../../../utils";
@@ -409,20 +410,18 @@ const Input: FC<Props> = (props) => {
           props.cache &&
           props.cache[props.iconCacheKey]?.type !== "svg")) && (
         <>
-          <label>
-            <FormattedMessage
-              id="plugins.links.input.conserveAspectRatio"
-              defaultMessage="Conserve Aspect Ratio"
-            />
-            <input
-              className="conserveAspectRatioButton"
-              type="checkbox"
-              checked={props.conserveAspectRatio}
-              onChange={(event) =>
-                props.onChange({ conserveAspectRatio: event.target.checked })
-              }
-            />
-          </label>
+          <Toggle
+            checked={props.conserveAspectRatio}
+            onChange={(checked) =>
+              props.onChange({ conserveAspectRatio: checked })
+            }
+            label={
+              <FormattedMessage
+                id="plugins.links.input.conserveAspectRatio"
+                defaultMessage="Conserve Aspect Ratio"
+              />
+            }
+          />
           {props.conserveAspectRatio ? (
             <label>
               <FormattedMessage

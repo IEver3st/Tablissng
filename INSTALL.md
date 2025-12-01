@@ -47,14 +47,14 @@ For now the only way to install the safari extension is to install developer mod
   3. Go to the now visible `Develop` tab and click `Add temporary extension...`
   4. Select the folder you unzipped. (make sure it has manifest.json in the root)
   5. You should be brought to the `Extensions` tab and now click on the checkbox next to extension to enable it.
-  6. Click `Use for new windows and tabs` to allow TablissNG to overide your new tab page. (If its not working select TablissNG for the two `New * open with` options)
+  6. Click `Use for new windows and tabs` to allow Tabliss Continued to overide your new tab page. (If its not working select Tabliss Continued for the two `New * open with` options)
 
 
 ### Downloading signed xpi from firefox store
 
 - You can use the following command to download the latest signed version from the Firefox store:
 ```sh
-curl -O $(curl -s "https://addons.mozilla.org/api/v5/addons/addon/tablissng/" | jq -r ".current_version.file.url")
+curl -O $(curl -s "https://addons.mozilla.org/api/v5/addons/addon/Tabliss Continued/" | jq -r ".current_version.file.url")
 ```
 - This will download the latest signed version of the extension. You can then install it in Firefox by following the steps above.
 

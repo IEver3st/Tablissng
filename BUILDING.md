@@ -1,6 +1,6 @@
-# Building TablissNG
+# Building Tabliss Continued
 
-This document provides detailed instructions for building TablissNG from its source code.
+This document provides detailed instructions for building Tabliss Continued from its source code.
 
 ## System Requirements
 
